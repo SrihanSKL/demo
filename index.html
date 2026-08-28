@@ -1,0 +1,2274 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>A Tribute to Our Teachers — Indian Cinematic Book</title>
+    <!-- Single-file edition. Optional photos: ./images/kamal-nayan.jpg and ./images/mandal-sir.jpg -->
+
+    <!-- Premium Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* =========================================================
+           ROOT & RESET
+           ========================================================= */
+        :root {
+            --obsidian: #0a0806;
+            --espresso: #1c120b;
+            --espresso-light: #2c1e12;
+            --ivory: #fdf8ef;
+            --ivory-soft: #f5ede0;
+            --antique-gold: #d6b25e;
+            --champagne: #f0dfc0;
+            --copper: #c77b52;
+            --saffron-subtle: #e8933a;
+            --saffron: #e07b39;
+            --maroon: #6b1f2a;
+            --deep-green: #1f5c3d;
+            --warm-brown: #8c6a45;
+            --muted-warm: #c5b49a;
+            --text-dark: #3b2f23;
+            --text-mid: #7d6b53;
+            --text-light: #e0d0b8;
+            --shadow-deep: rgba(0, 0, 0, 0.7);
+            --shadow-mid: rgba(0, 0, 0, 0.4);
+            --shadow-soft: rgba(0, 0, 0, 0.2);
+            --radius-page: 3px;
+            --transition-smooth: cubic-bezier(0.23, 1, 0.32, 1);
+            --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+            --page-duration: 10000ms;
+            --turn-duration: 3000ms;
+        }
+
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: var(--obsidian);
+            font-family: 'Inter', 'Poppins', 'Helvetica Neue', sans-serif;
+            color: var(--ivory);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            text-rendering: optimizeLegibility;
+            user-select: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            cursor: default;
+            touch-action: none;
+            position: fixed;
+            inset: 0;
+        }
+
+        /* =========================================================
+           PARTICLE CANVAS
+           ========================================================= */
+        #particle-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.9;
+        }
+
+        /* =========================================================
+           BACKGROUND LAYERS
+           ========================================================= */
+        .bg-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .bg-atmosphere {
+            background:
+                radial-gradient(ellipse at 50% 40%, #2e2217 0%, #150e08 55%, #070503 100%);
+            animation: atmosphere-breathe 10s ease-in-out infinite;
+        }
+
+        @keyframes atmosphere-breathe {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.9;
+                transform: scale(1.03);
+            }
+        }
+
+        .bg-paper-texture {
+            background-image:
+                url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+            opacity: 0.7;
+            mix-blend-mode: overlay;
+        }
+
+        .bg-vignette {
+            background: radial-gradient(ellipse at center, transparent 45%, rgba(0, 0, 0, 0.55) 100%);
+            z-index: 2;
+        }
+
+        .bg-light-bloom {
+            background: radial-gradient(circle at 50% 45%, rgba(220, 180, 100, 0.15) 0%, transparent 70%);
+            animation: bloom-pulse 5s ease-in-out infinite;
+            z-index: 1;
+        }
+
+        @keyframes bloom-pulse {
+
+            0%,
+            100% {
+                opacity: 0.6;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.08);
+            }
+        }
+
+        .bg-bokeh {
+            background:
+                radial-gradient(circle at 18% 25%, rgba(220, 180, 100, 0.06) 0%, transparent 30%),
+                radial-gradient(circle at 78% 65%, rgba(220, 180, 100, 0.05) 0%, transparent 25%),
+                radial-gradient(circle at 55% 15%, rgba(200, 140, 80, 0.04) 0%, transparent 35%),
+                radial-gradient(circle at 35% 80%, rgba(180, 120, 70, 0.04) 0%, transparent 30%);
+            animation: bokeh-drift 20s ease-in-out infinite;
+            z-index: 1;
+        }
+
+        @keyframes bokeh-drift {
+
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            33% {
+                transform: translate(3%, -2%) scale(1.05);
+            }
+
+            66% {
+                transform: translate(-2%, 3%) scale(0.96);
+            }
+        }
+
+        /* =========================================================
+           CINEMATIC INTRO OVERLAY (FIXED OVERLAP)
+           ========================================================= */
+        .intro-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 24px;
+            background: #000;
+            pointer-events: none;
+            opacity: 1;
+            transition: opacity 1.5s var(--transition-smooth);
+            padding: 20px;
+        }
+
+        .intro-overlay.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .intro-light {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #ffd98a;
+            box-shadow: 0 0 30px 8px rgba(255, 210, 130, 0.8),
+                0 0 80px 30px rgba(255, 180, 90, 0.4),
+                0 0 160px 70px rgba(255, 160, 70, 0.15);
+            animation: intro-light-expand 2.8s var(--ease-out-expo) forwards;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 0;
+        }
+
+        @keyframes intro-light-expand {
+            0% {
+                width: 3px;
+                height: 3px;
+                opacity: 0.8;
+            }
+
+            60% {
+                width: 30px;
+                height: 30px;
+                opacity: 1;
+            }
+
+            100% {
+                width: 3px;
+                height: 3px;
+                opacity: 0.5;
+            }
+        }
+
+        .intro-text {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            font-family: 'Playfair Display', 'Georgia', serif;
+            font-weight: 600;
+            color: #f5e9d5;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            opacity: 0;
+            filter: blur(8px);
+            animation: introTextEnter 1.2s var(--ease-out-expo) forwards;
+            text-shadow: 0 0 25px rgba(255, 200, 120, 0.5);
+        }
+
+        @keyframes introTextEnter {
+            from {
+                opacity: 0;
+                filter: blur(10px);
+                letter-spacing: 0.5em;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                filter: blur(0);
+                letter-spacing: 0.25em;
+                transform: translateY(0);
+            }
+        }
+
+        .intro-text-1 {
+            font-size: clamp(1.6rem, 4vw, 2.8rem);
+            animation-delay: 0.8s;
+        }
+
+        .intro-text-2 {
+            font-size: clamp(1.2rem, 2.8vw, 1.8rem);
+            font-weight: 400;
+            letter-spacing: 0.4em;
+            animation-delay: 2.2s;
+            color: #d4c3a6;
+        }
+
+        .intro-text-3 {
+            font-size: clamp(2.4rem, 7vw, 5rem);
+            animation-delay: 3.6s;
+            color: #e8c86a;
+            text-shadow: 0 0 50px rgba(220, 180, 80, 0.8);
+            letter-spacing: 0.2em;
+            font-weight: 800;
+        }
+
+        .intro-text-4 {
+            font-size: clamp(1rem, 2.5vw, 1.5rem);
+            animation-delay: 4.8s;
+            font-weight: 400;
+            letter-spacing: 0.5em;
+            color: #bca87e;
+        }
+
+        /* =========================================================
+           MAIN SCENE & BOOK — FULL SIZE WHITE PAGE
+           ========================================================= */
+        .scene {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 5;
+            perspective: 1600px;
+            perspective-origin: 50% 42%;
+            opacity: 0;
+            transition: opacity 2s var(--transition-smooth);
+            animation: sceneZoom 12s ease-in-out infinite alternate;
+        }
+
+        .scene.visible {
+            opacity: 1;
+        }
+
+        @keyframes sceneZoom {
+            0% {
+                transform: scale(1);
+            }
+
+            100% {
+                transform: scale(1.03);
+            }
+        }
+
+        .book {
+            position: relative;
+            transform-style: preserve-3d;
+            width: min(680px, 72vw);
+            height: min(900px, calc(100vh - 120px));
+            min-height: 520px;
+            aspect-ratio: 0.755 / 1;
+            cursor: default;
+            transition: transform 2s var(--transition-smooth);
+            transform: translateZ(0) rotateX(1deg);
+            animation: bookFloat 8s ease-in-out infinite alternate;
+            max-height: calc(100vh - 120px);
+            isolation: isolate;
+        }
+
+        @keyframes bookFloat {
+            0% {
+                transform: translateZ(0) rotateX(2deg) scale(1);
+            }
+
+            100% {
+                transform: translateZ(15px) rotateX(3deg) scale(1.02);
+            }
+        }
+
+        .book-thickness {
+            position: absolute;
+            border-radius: 2px;
+            background: #1a120c;
+            box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.6);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .book-thickness-left {
+            top: 2px;
+            left: -10px;
+            width: 10px;
+            height: calc(100% - 4px);
+            background: linear-gradient(to right, #2a1c10, #1a120c 70%);
+            border-radius: 4px 0 0 4px;
+            transform: rotateY(-2deg);
+            transform-origin: right center;
+        }
+
+        .book-thickness-right {
+            top: 2px;
+            right: -10px;
+            width: 10px;
+            height: calc(100% - 4px);
+            background: linear-gradient(to left, #2a1c10, #1a120c 70%);
+            border-radius: 0 4px 4px 0;
+            transform: rotateY(2deg);
+            transform-origin: left center;
+        }
+
+        .book-thickness-bottom {
+            bottom: -8px;
+            left: -10px;
+            width: calc(100% + 20px);
+            height: 8px;
+            background: linear-gradient(to bottom, #1a120c, #0d0804 80%);
+            border-radius: 0 0 6px 6px;
+        }
+
+        .book-spine {
+            position: absolute;
+            left: -10px;
+            top: 0;
+            width: 10px;
+            height: 100%;
+            background: linear-gradient(to right, #3a2818, #1a120c 80%);
+            border-radius: 6px 0 0 6px;
+            transform: rotateY(-3deg);
+            transform-origin: right center;
+            box-shadow: inset -2px 0 8px rgba(0, 0, 0, 0.5);
+            z-index: 2;
+        }
+
+        .book-spine::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(to bottom, rgba(220, 180, 100, 0.08) 0px, rgba(220, 180, 100, 0.08) 2px, transparent 2px, transparent 6px);
+            border-radius: 6px 0 0 6px;
+        }
+
+        .book-shadow {
+            position: absolute;
+            bottom: -35px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80%;
+            height: 25px;
+            background: radial-gradient(ellipse, rgba(0, 0, 0, 0.6) 0%, transparent 70%);
+            filter: blur(12px);
+            z-index: 0;
+            pointer-events: none;
+            animation: shadowPulse 5s ease-in-out infinite;
+        }
+
+        @keyframes shadowPulse {
+
+            0%,
+            100% {
+                opacity: 0.7;
+                transform: translateX(-50%) scaleX(1);
+            }
+
+            50% {
+                opacity: 0.5;
+                transform: translateX(-50%) scaleX(0.93);
+            }
+        }
+
+        /* =========================================================
+           BOOK PAGES
+           ========================================================= */
+        .pages-container {
+            position: absolute;
+            inset: 0;
+            transform-style: preserve-3d;
+            z-index: 1;
+        }
+
+        .book-page {
+            position: absolute;
+            inset: 0;
+            transform-style: preserve-3d;
+            transform-origin: left center;
+            will-change: transform;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            z-index: 1;
+            border-radius: 2px 4px 4px 2px;
+        }
+
+        .book-page .page-face {
+            position: absolute;
+            inset: 0;
+            border-radius: 2px 4px 4px 2px;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            overflow: hidden;
+            background: #fffdf8;
+            box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.045);
+        }
+
+        .book-page .page-front {
+            transform: rotateY(0deg);
+            z-index: 2;
+            background:
+                linear-gradient(180deg, #ffffff 0%, #fffdf8 72%, #fbf5e9 100%);
+            box-shadow:
+                inset 0 0 40px rgba(0, 0, 0, 0.05),
+                2px 2px 12px rgba(0, 0, 0, 0.12),
+                inset 0 0 0 4px rgba(210, 170, 100, 0.12);
+            padding: clamp(24px, 4vw, 42px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            border: 1px solid rgba(180, 140, 70, 0.32);
+        }
+
+        .book-page .page-back {
+            transform: rotateY(180deg);
+            z-index: 1;
+            background: #ffffff;
+            box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.055);
+            padding: clamp(24px, 4vw, 42px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .page-shadow-overlay {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 10;
+            border-radius: 2px 4px 4px 2px;
+            background: linear-gradient(to right, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.25) 60%, rgba(0, 0, 0, 0.05) 100%);
+            opacity: 0;
+            transition: opacity 0.6s ease;
+        }
+
+        /* =========================================================
+           INDIAN DECORATIVE ELEMENTS
+           ========================================================= */
+        .page-decor {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .corner-orn {
+            position: absolute;
+            font-size: 1.1rem;
+            color: rgba(180, 140, 70, 0.7);
+            pointer-events: none;
+            z-index: 5;
+            animation: fadeUp 1s ease forwards;
+            animation-delay: 1.5s;
+            opacity: 0;
+        }
+
+        .corner-orn.tl {
+            top: 8px;
+            left: 8px;
+        }
+
+        .corner-orn.tr {
+            top: 8px;
+            right: 8px;
+            transform: scaleX(-1);
+        }
+
+        .corner-orn.bl {
+            bottom: 8px;
+            left: 8px;
+            transform: scaleY(-1);
+        }
+
+        .corner-orn.br {
+            bottom: 8px;
+            right: 8px;
+            transform: scale(-1, -1);
+        }
+
+        .indian-border {
+            width: 100%;
+            max-width: 380px;
+            margin: 4px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            font-size: 0.7rem;
+            letter-spacing: 0.2em;
+            color: #b8863e;
+            opacity: 0;
+            animation: fadeUp 0.8s ease forwards;
+            animation-delay: 1.2s;
+        }
+
+        .indian-border span {
+            font-size: 1rem;
+        }
+
+        .indian-border::before,
+        .indian-border::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(180, 140, 70, 0.5), transparent);
+        }
+
+        .indian-divider {
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #d6b25e, transparent);
+            margin: 8px auto;
+            border-radius: 2px;
+            opacity: 0;
+            animation: fadeUp 0.8s ease forwards;
+            animation-delay: 2s;
+        }
+
+        .diya {
+            font-size: 1.8rem;
+            color: #e8933a;
+            margin: 6px 0;
+            animation: flameFlicker 2.5s ease-in-out infinite;
+            opacity: 0;
+            animation-delay: 1.8s;
+            animation: fadeUp 0.6s ease forwards, flameFlicker 2.5s ease-in-out 2s infinite;
+        }
+
+        @keyframes flameFlicker {
+
+            0%,
+            100% {
+                transform: scale(1);
+                text-shadow: 0 0 10px rgba(232, 147, 58, 0.5);
+            }
+
+            50% {
+                transform: scale(1.08);
+                text-shadow: 0 0 18px rgba(232, 147, 58, 0.8);
+            }
+        }
+
+        .page-front::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background:
+                radial-gradient(circle at 50% 45%, rgba(200, 160, 80, 0.05) 0%, transparent 50%),
+                url("data:image/svg+xml,%3Csvg width='200' height='200' viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M100 10 L110 80 L180 90 L110 100 L100 170 L90 100 L20 90 L90 80 Z' fill='rgba(180,140,70,0.04)'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: 80% auto;
+            z-index: 1;
+            opacity: 0.7;
+        }
+
+        /* =========================================================
+           PAGE CONTENT STYLES — ADAPTED TO FULL SIZE
+           ========================================================= */
+        .page-content {
+            width: min(100%, 560px);
+            max-width: 560px;
+            max-height: 100%;
+            overflow: hidden;
+            margin: auto;
+            padding: 4px 6px 10px;
+            text-align: center;
+            font-family: 'Cormorant Garamond', 'Playfair Display', serif;
+            color: var(--text-dark);
+            position: relative;
+            z-index: 3;
+        }
+
+        .page-content .chapter-label {
+            font-family: 'Inter', 'Poppins', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.35em;
+            color: #b88a3e;
+            margin-bottom: 10px;
+            opacity: 0;
+            animation: fadeUp 0.6s ease forwards;
+            animation-delay: 0.4s;
+        }
+
+        .page-content h2 {
+            font-family: 'Playfair Display', 'Georgia', serif;
+            font-size: clamp(1.7rem, 3.8vw, 2.6rem);
+            font-weight: 800;
+            color: #7a5c3a;
+            line-height: 1.3;
+            margin-bottom: 14px;
+            opacity: 0;
+            animation: fadeUpZoom 0.8s var(--ease-out-expo) forwards;
+            animation-delay: 0.8s;
+            background: linear-gradient(135deg, #4a3725 0%, #8c6a45 50%, #d6b25e 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: none;
+        }
+
+        .page-content .body-text {
+            font-size: clamp(0.98rem, 1.45vw, 1.16rem);
+            line-height: 1.62;
+            color: #5f4e3a;
+            opacity: 0;
+            animation: fadeUp 0.8s ease forwards;
+            animation-delay: 1.6s;
+            max-width: 420px;
+            margin: 0 auto;
+        }
+
+        .page-content .body-text p {
+            margin-bottom: 10px;
+        }
+
+        .page-content .teacher-quote {
+            font-style: italic;
+            font-size: clamp(0.95rem, 1.6vw, 1.2rem);
+            color: #6b4e2e;
+            padding: 12px 16px;
+            border-left: 4px solid #d6b25e;
+            background: rgba(214, 178, 94, 0.1);
+            border-radius: 0 10px 10px 0;
+            margin: 12px auto;
+            max-width: 360px;
+            opacity: 0;
+            animation: fadeUpZoom 0.8s var(--ease-out-expo) forwards;
+            animation-delay: 2.8s;
+            font-weight: 500;
+        }
+
+        .page-content .teacher-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin: 0 auto 14px;
+            border: 3px solid #d6b25e;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-weight: 800;
+            font-size: 2rem;
+            color: #8c6a45;
+            background: linear-gradient(135deg, #fdf3e3 0%, #e8d2b5 100%);
+            overflow: hidden;
+            opacity: 0;
+            animation: avatarZoom 0.8s var(--ease-out-expo) forwards;
+            animation-delay: 0.6s;
+            position: relative;
+            z-index: 2;
+        }
+
+        .page-content .teacher-avatar::after {
+            content: '';
+            position: absolute;
+            inset: -5px;
+            border-radius: 50%;
+            border: 2px solid rgba(180, 140, 70, 0.3);
+            pointer-events: none;
+        }
+
+        .page-content .ornament {
+            font-size: 0.7rem;
+            letter-spacing: 0.5em;
+            color: #d6b25e;
+            opacity: 0;
+            animation: fadeUp 0.6s ease forwards;
+            animation-delay: 2.2s;
+            margin-top: 6px;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeUpZoom {
+            from {
+                opacity: 0;
+                transform: translateY(16px) scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes avatarZoom {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Continuous subtle zoom for page content after entrance */
+        .page-content h2.cinematic-zoom,
+        .page-content .body-text.cinematic-zoom {
+            animation: continuousZoom 6s ease-in-out infinite alternate;
+        }
+
+        @keyframes continuousZoom {
+            0% {
+                transform: scale(1);
+            }
+
+            100% {
+                transform: scale(1.03);
+            }
+        }
+
+        .page-content .quote-focus {
+            animation: quoteGlow 4s ease-in-out infinite alternate;
+        }
+
+        @keyframes quoteGlow {
+            0% {
+                text-shadow: 0 0 5px rgba(214, 178, 94, 0.3);
+            }
+
+            100% {
+                text-shadow: 0 0 20px rgba(214, 178, 94, 0.6);
+            }
+        }
+
+        /* =========================================================
+           BOOK COVER (initial closed state)
+           ========================================================= */
+        .book-cover {
+            position: absolute;
+            inset: 0;
+            transform-style: preserve-3d;
+            transform-origin: left center;
+            z-index: 20;
+            border-radius: 4px 6px 6px 4px;
+            will-change: transform;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+
+        .book-cover .cover-front {
+            position: absolute;
+            inset: 0;
+            border-radius: 4px 6px 6px 4px;
+            background: linear-gradient(135deg, #4a3020 0%, #1c120b 50%, #2a1e14 100%);
+            border: 2px solid rgba(200, 160, 80, 0.4);
+            box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.5), 0 10px 50px rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            overflow: hidden;
+        }
+
+        .book-cover .cover-front::before {
+            content: '';
+            position: absolute;
+            inset: 8px;
+            border: 1px solid rgba(220, 180, 100, 0.5);
+            border-radius: 2px;
+            pointer-events: none;
+        }
+
+        .book-cover .cover-front::after {
+            content: '';
+            position: absolute;
+            inset: 18px;
+            border: 1px solid rgba(220, 180, 100, 0.2);
+            border-radius: 2px;
+            pointer-events: none;
+        }
+
+        .cover-content {
+            text-align: center;
+            color: #f0dfc0;
+            position: relative;
+            z-index: 2;
+        }
+
+        .cover-content .cover-ornament {
+            font-size: 1.6rem;
+            letter-spacing: 0.3em;
+            color: #e6b84c;
+            margin-bottom: 14px;
+        }
+
+        .cover-content .cover-title {
+            font-family: 'Playfair Display', 'Georgia', serif;
+            font-size: clamp(1.5rem, 3.5vw, 2.4rem);
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #fdf0d5;
+            text-shadow: 0 0 30px rgba(220, 180, 100, 0.4);
+        }
+
+        .cover-content .cover-subtitle {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.75rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: #c9b28a;
+            margin-top: 12px;
+        }
+
+        /* =========================================================
+           PROGRESS INDICATOR
+           ========================================================= */
+        .progress-indicator {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 50;
+            text-align: center;
+            pointer-events: none;
+        }
+
+        .progress-chapter {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.6rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: rgba(220, 190, 130, 0.8);
+            margin-bottom: 6px;
+        }
+
+        .progress-line {
+            width: 140px;
+            height: 2px;
+            background: rgba(220, 190, 130, 0.2);
+            border-radius: 2px;
+            overflow: hidden;
+            margin: 0 auto;
+        }
+
+        .progress-line-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #d6b25e, #f0d080);
+            border-radius: 2px;
+            transition: width 0.3s ease;
+        }
+
+        /* =========================================================
+           FINALE OVERLAY
+           ========================================================= */
+        .finale-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 90;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            background: rgba(10, 8, 6, 0.92);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 2s var(--transition-smooth);
+            text-align: center;
+            padding: 20px;
+        }
+
+        .finale-overlay.visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .finale-text {
+            font-family: 'Playfair Display', 'Georgia', serif;
+            color: #f0d080;
+            font-size: clamp(2rem, 6vw, 4rem);
+            font-weight: 800;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: finaleEnter 1.2s var(--ease-out-expo) forwards;
+            text-shadow: 0 0 60px rgba(220, 180, 100, 0.7);
+        }
+
+        .finale-text.finale-delay-1 {
+            animation-delay: 0.6s;
+            font-size: clamp(1.4rem, 3.5vw, 2.2rem);
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            text-transform: none;
+            color: #f5e9d5;
+            max-width: 600px;
+            line-height: 1.6;
+        }
+
+        .finale-text.finale-delay-2 {
+            animation-delay: 1.8s;
+            font-size: clamp(1rem, 2.5vw, 1.4rem);
+            font-weight: 400;
+            letter-spacing: 0.5em;
+            color: #c9b28a;
+        }
+
+        .finale-text.finale-delay-3 {
+            animation-delay: 2.8s;
+            font-size: clamp(1.8rem, 5vw, 3rem);
+            font-weight: 800;
+            letter-spacing: 0.25em;
+            color: #e6b84c;
+            text-shadow: 0 0 80px rgba(220, 180, 100, 0.8);
+        }
+
+        .finale-text.finale-delay-4 {
+            animation-delay: 4s;
+            font-size: clamp(0.9rem, 1.8vw, 1.1rem);
+            font-weight: 300;
+            letter-spacing: 0.4em;
+            color: #9a8a6a;
+            font-family: 'Inter', sans-serif;
+        }
+
+        @keyframes finaleEnter {
+            from {
+                opacity: 0;
+                transform: translateY(40px) scale(0.95);
+                filter: blur(6px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+                filter: blur(0);
+            }
+        }
+
+        .finale-gold-particles {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: -1;
+        }
+
+        .finale-gold-particles span {
+            position: absolute;
+            bottom: -20px;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: #f0d080;
+            opacity: 0;
+            animation: riseUp 5s ease-in infinite;
+        }
+
+        @keyframes riseUp {
+            0% {
+                opacity: 0;
+                transform: translateY(0) translateX(0) scale(0.5);
+            }
+
+            20% {
+                opacity: 0.8;
+            }
+
+            100% {
+                opacity: 0;
+                transform: translateY(-80vh) translateX(20px) scale(1.2);
+            }
+        }
+
+        /* =========================================================
+           REDUCED MOTION
+           ========================================================= */
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+
+            .intro-text,
+            .page-content h2,
+            .page-content .body-text,
+            .page-content .teacher-quote,
+            .page-content .teacher-avatar {
+                opacity: 1 !important;
+                animation: none !important;
+                filter: none !important;
+            }
+        }
+
+        /* =========================================================
+           RESPONSIVE — FULL SIZE ON ALL DEVICES
+           ========================================================= */
+        @media (max-width: 700px) {
+            .book {
+                width: min(450px, 92vw);
+                height: min(92vh, 140vw);
+            }
+
+            .book-thickness-left {
+                left: -6px;
+                width: 6px;
+            }
+
+            .book-thickness-right {
+                right: -6px;
+                width: 6px;
+            }
+
+            .book-spine {
+                left: -6px;
+                width: 6px;
+            }
+
+            .page-content h2 {
+                font-size: clamp(1.3rem, 4.5vw, 1.8rem);
+            }
+
+            .page-content .body-text {
+                font-size: clamp(0.85rem, 2.2vw, 1rem);
+            }
+
+            .page-content .teacher-quote {
+                font-size: clamp(0.85rem, 2.2vw, 1rem);
+                padding: 10px 14px;
+            }
+
+            .page-content .teacher-avatar {
+                width: 75px;
+                height: 75px;
+                font-size: 1.7rem;
+                border-width: 3px;
+            }
+
+            .indian-border {
+                max-width: 320px;
+            }
+
+            .page-content {
+                max-width: 380px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .book {
+                width: min(340px, 95vw);
+                height: min(85vh, 160vw);
+            }
+
+            .page-content h2 {
+                font-size: 1.2rem;
+            }
+
+            .page-content .body-text {
+                font-size: 0.8rem;
+                line-height: 1.5;
+            }
+
+            .page-content .teacher-quote {
+                font-size: 0.8rem;
+                padding: 8px 12px;
+            }
+
+            .page-content .teacher-avatar {
+                width: 60px;
+                height: 60px;
+                font-size: 1.3rem;
+            }
+
+            .indian-border {
+                max-width: 260px;
+                font-size: 0.65rem;
+            }
+
+            .page-content {
+                max-width: 300px;
+            }
+        }
+
+        @media (min-width: 1200px) {
+            .book {
+                width: min(540px, 60vw);
+                height: min(95vh, 110vw);
+                max-width: 540px;
+                max-height: none;
+            }
+        }
+
+        @media (min-width: 2000px) {
+            .book {
+                max-width: 580px;
+                max-height: 950px;
+            }
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            border: 0;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .paper-grain {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.35;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.06'/%3E%3C/svg%3E");
+            mix-blend-mode: multiply;
+            border-radius: inherit;
+        }
+
+        /* =========================================================
+   UPDATED PAGE SYSTEM
+   - Full clean white page
+   - Content stays centered and inside the page
+   - Principal + Mandal use real image elements
+   ========================================================= */
+        .teacher-photo {
+            width: clamp(108px, 12vw, 142px);
+            height: clamp(108px, 12vw, 142px);
+            object-fit: cover;
+            display: block;
+            margin: 0 auto 16px;
+            border-radius: 18px;
+            border: 3px solid #d6b25e;
+            background: #f3ead9;
+            box-shadow:
+                0 12px 30px rgba(51, 34, 18, 0.18),
+                0 0 0 7px rgba(214, 178, 94, 0.08);
+            opacity: 0;
+            animation: photoReveal 0.9s var(--ease-out-expo) forwards;
+            animation-delay: 0.45s;
+        }
+
+        @keyframes photoReveal {
+            from {
+                opacity: 0;
+                transform: translateY(14px) scale(0.92);
+                filter: blur(4px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+                filter: blur(0);
+            }
+        }
+
+        .teacher-name {
+            font-family: 'Playfair Display', 'Georgia', serif;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 8px !important;
+        }
+
+        .page-content.teacher-page .chapter-label {
+            margin-bottom: 8px;
+        }
+
+        .page-content.teacher-page .body-text {
+            max-width: 500px;
+        }
+
+        .page-content.teacher-page .teacher-quote {
+            max-width: 460px;
+        }
+
+        .page-front::before {
+            content: "";
+            position: absolute;
+            inset: 14px;
+            border: 1px solid rgba(182, 142, 70, 0.22);
+            border-radius: 3px 6px 6px 3px;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Keep every page looking like a finished sheet, never like exposed background. */
+        .pages-container,
+        .book-page,
+        .book-page .page-face {
+            background-color: #fff;
+        }
+
+        @media (min-width: 1200px) {
+            .book {
+                width: min(680px, 70vw);
+                height: min(900px, calc(100vh - 120px));
+                max-width: 680px;
+                max-height: calc(100vh - 120px);
+            }
+
+            .page-content h2 {
+                font-size: clamp(2rem, 3.15vw, 2.75rem);
+            }
+        }
+
+        @media (max-height: 800px) and (min-width: 701px) {
+            .book {
+                width: min(620px, 66vw);
+                height: calc(100vh - 86px);
+                max-height: calc(100vh - 86px);
+            }
+
+            .book-page .page-front,
+            .book-page .page-back {
+                padding: 22px 28px;
+            }
+
+            .page-content .body-text {
+                font-size: 0.96rem;
+                line-height: 1.5;
+            }
+
+            .page-content h2 {
+                font-size: clamp(1.7rem, 3vw, 2.25rem);
+                margin-bottom: 10px;
+            }
+
+            .teacher-photo {
+                width: 104px;
+                height: 104px;
+                margin-bottom: 12px;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .book {
+                width: min(94vw, 520px);
+                height: min(calc(100vh - 96px), 760px);
+                min-height: 500px;
+                max-height: calc(100vh - 96px);
+            }
+
+            .book-page .page-front,
+            .book-page .page-back {
+                padding: 18px;
+            }
+
+            .page-content {
+                width: min(100%, 470px);
+                max-width: 470px;
+            }
+
+            .page-content h2 {
+                font-size: clamp(1.45rem, 5.6vw, 2rem);
+            }
+
+            .page-content .body-text {
+                font-size: clamp(0.86rem, 2.65vw, 1rem);
+                line-height: 1.52;
+            }
+
+            .teacher-photo {
+                width: 92px;
+                height: 92px;
+                border-radius: 15px;
+            }
+
+            .progress-indicator {
+                bottom: 12px;
+            }
+        }
+
+        @media (max-width: 430px) {
+            .book {
+                width: 92vw;
+                height: calc(100vh - 84px);
+                min-height: 450px;
+                max-height: calc(100vh - 84px);
+            }
+
+            .book-page .page-front,
+            .book-page .page-back {
+                padding: 14px;
+            }
+
+            .page-content h2 {
+                font-size: 1.3rem;
+                line-height: 1.18;
+            }
+
+            .page-content .body-text {
+                font-size: 0.79rem;
+                line-height: 1.43;
+            }
+
+            .teacher-photo {
+                width: 76px;
+                height: 76px;
+                margin-bottom: 9px;
+                border-width: 2px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Background Layers -->
+    <div class="bg-layer bg-atmosphere"></div>
+    <div class="bg-layer bg-paper-texture"></div>
+    <div class="bg-layer bg-bokeh"></div>
+    <div class="bg-layer bg-light-bloom"></div>
+    <div class="bg-layer bg-vignette"></div>
+
+    <!-- Particle Canvas -->
+    <canvas id="particle-canvas" aria-hidden="true"></canvas>
+
+    <!-- Cinematic Intro (No Overlap) -->
+    <div class="intro-overlay" id="introOverlay" role="dialog" aria-label="Cinematic intro">
+        <div class="intro-light"></div>
+        <div class="intro-text intro-text-1">AN HONOUR TO THOSE</div>
+        <div class="intro-text intro-text-2">WHO SHAPE OUR FUTURE</div>
+        <div class="intro-text intro-text-3">TEACHERS' DAY</div>
+        <div class="intro-text intro-text-4">5 SEPTEMBER</div>
+    </div>
+
+    <!-- Main Book Scene -->
+    <main class="scene" id="scene" aria-label="Teachers Day tribute book">
+        <div class="book" id="book" role="region" aria-label="A tribute book with multiple pages">
+            <div class="book-thickness book-thickness-left" aria-hidden="true"></div>
+            <div class="book-thickness book-thickness-right" aria-hidden="true"></div>
+            <div class="book-thickness book-thickness-bottom" aria-hidden="true"></div>
+            <div class="book-spine" aria-hidden="true"></div>
+            <div class="book-shadow" aria-hidden="true"></div>
+
+            <div class="book-cover" id="bookCover" aria-label="Book cover">
+                <div class="cover-front">
+                    <div class="cover-content">
+                        <div class="cover-ornament">✦ ✦ ✦</div>
+                        <div class="cover-title">A Tribute to<br>Our Teachers</div>
+                        <div class="cover-subtitle">Teachers' Day &bull; 5 September</div>
+                        <div class="cover-ornament" style="margin-top:14px;">✦ ✦ ✦</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pages-container" id="pagesContainer" aria-label="Book pages"></div>
+            <div class="page-shadow-overlay" id="pageShadow" aria-hidden="true"></div>
+        </div>
+    </main>
+
+    <!-- Progress Indicator -->
+    <div class="progress-indicator" aria-hidden="true">
+        <div class="progress-chapter" id="progressChapter">CHAPTER 00 / 00</div>
+        <div class="progress-line">
+            <div class="progress-line-fill" id="progressLineFill"></div>
+        </div>
+    </div>
+
+    <!-- Finale Overlay -->
+    <div class="finale-overlay" id="finaleOverlay" role="dialog" aria-label="Final celebration">
+        <div class="finale-gold-particles" id="finaleParticles" aria-hidden="true"></div>
+        <h2 class="finale-text">HAPPY TEACHERS' DAY</h2>
+        <p class="finale-text finale-delay-1">To every teacher who turned a lesson into a possibility, thank you.</p>
+        <p class="finale-text finale-delay-2">5 SEPTEMBER</p>
+        <p class="finale-text finale-delay-3">WITH GRATITUDE</p>
+        <p class="finale-text finale-delay-4">THE BOOK MAY CLOSE, BUT THE LESSONS REMAIN.</p>
+    </div>
+
+    <span class="sr-only" id="srAnnouncer" aria-live="polite"></span>
+
+    <script>
+
+
+        /* =========================================================
+                   TEACHERS' DAY CINEMATIC BOOK — UPDATED WHITE PAGE + PHOTO EDITION
+                   ========================================================= */
+        (function () {
+            'use strict';
+
+            /* ---------- PAGE DATA ---------- */
+            const teachers = {
+                principal: {
+                    name: 'MR. KAMAL NAYAN', role: 'Principal', shortName: 'Principal', image: 'images/kamal-nayan.jpg',
+                    message: 'A school is more than classrooms and corridors; it is the people who give it direction. Your leadership has been a quiet force behind countless lessons, achievements, and memories. On this Teachers\' Day, we don\'t simply wish you — we acknowledge the years of guidance, responsibility, and dedication that have helped shape our school.'
+                },
+                mandal: {
+                    name: 'MANDAL SIR', role: 'Senior Teacher', shortName: 'Mandal', image: 'images/mandal-sir.jpg',
+                    message: 'On Teachers\' Day, we proudly appreciate Mr. Mandal Sir, whose years of experience, knowledge, patience, and dedication reflect the true spirit of teaching. Like Dr. Sarvepalli Radhakrishnan, who believed in the lasting influence of a teacher, Mr. Mandal Sir continues to guide, inspire, and shape students through his wisdom and commitment.'
+                },
+                kanha: {
+                    name: 'Kanha Sir', role: 'A Guiding Light', shortName: 'K', avatar: 'K',
+                    message: 'On this Teachers\' Day, we take a moment to appreciate Kanha Sir, whose knowledge and guidance continue to inspire students.',
+                    quote: 'A true Guru does not simply give answers; a true Guru teaches us how to find our own path.',
+                    extra: 'His dedication, encouragement, and wisdom represent the true spirit of a teacher — guiding students not only in their studies, but also towards confidence, discipline, and a better future.'
+                },
+                alka: {
+                    name: 'Alka Mam', role: 'A Teacher Who Inspires', shortName: 'A', avatar: 'A',
+                    message: 'On this Teachers\' Day, we appreciate Alka Mam for her dedication, patience, and encouragement. Her contribution reflects the true spirit of teaching — sharing knowledge while inspiring students to learn, improve, and believe in themselves.',
+                    quote: 'A great teacher leaves knowledge in the mind and inspiration in the heart.'
+                },
+                bhimesh: {
+                    name: 'Bhimesh Sir', role: 'A Mentor Through Experience', shortName: 'B', avatar: 'B',
+                    message: 'This Teachers\' Day, we recognize Bhimesh Sir for the experience, guidance, and wisdom he brings to his students. His dedication reflects the meaning of a Guru — someone who shares knowledge, guides young minds, and helps students move confidently towards their future.',
+                    quote: 'A teacher\'s greatest achievement is the confidence they create in their students.'
+                },
+                deepak: {
+                    name: 'Deepak Sir', role: 'Guiding Minds, Shaping Futures', shortName: 'D', avatar: 'D',
+                    message: 'On Teachers\' Day, we are grateful to Deepak Sir for the knowledge, guidance, and motivation he shares with his students. Every lesson taught with dedication becomes a part of a student\'s journey. His contribution reminds us that the influence of a teacher continues far beyond the classroom.'
+                },
+                manish: {
+                    name: 'Manish Sir', role: 'The Strength of a Teacher', shortName: 'M', avatar: 'M',
+                    message: 'On this Teachers\' Day, we appreciate Manish Sir for his commitment to teaching and his role in guiding students. A teacher\'s influence is measured not only by the lessons taught, but by the confidence and understanding students carry with them.',
+                    quote: 'Knowledge gives us direction, but a teacher gives us the courage to follow it.'
+                },
+                hridesh: {
+                    name: 'Hridesh Sir', role: 'A Lasting Influence', shortName: 'H', avatar: 'H',
+                    message: 'Teachers\' Day gives us an opportunity to recognize Hridesh Sir and the dedication he brings to teaching. Through knowledge, guidance, and experience, he contributes to the growth of students and reminds us of the lasting influence a teacher can have on young minds. His contribution is a meaningful part of the journey of learning and growth.'
+                },
+                soma: {
+                    name: 'Soma Mam', role: 'The Heart of Every School Event', shortName: 'S', avatar: 'S',
+                    message: 'On this Teachers\' Day, we proudly appreciate Soma Mam for her dedication, creativity, and commitment to making every school activity meaningful and memorable. As someone who takes care of and coordinates school activities, her efforts play an important role in bringing students and teachers together. From celebrations and programs to various school activities, Soma Mam works behind the scenes to ensure that every event is organized with care, enthusiasm, and purpose.',
+                    quote: 'The heart of every school event, the force behind every activity, and the inspiration that makes every celebration special.'
+                }
+            };
+
+            const pagesData = [
+                { type: 'cover', chapter: 'PROLOGUE', title: 'A TRIBUTE TO OUR TEACHERS', subtitle: 'Every lesson becomes a memory. Every teacher becomes a chapter.', duration: 6000 },
+                { type: 'principal', chapter: 'CHAPTER I', title: 'MR. KAMAL NAYAN', subtitle: 'Principal', body: teachers.principal.message, image: teachers.principal.image, duration: 10000 },
+                { type: 'text', chapter: 'CHAPTER II', title: 'Why We Celebrate Teachers\' Day', body: 'Teachers\' Day is celebrated on 5 September, the birth anniversary of Dr. Sarvepalli Radhakrishnan, a great philosopher, scholar, teacher, and former President of India. When his students wished to celebrate his birthday, he suggested that the day be observed as Teachers\' Day instead — a beautiful reminder of the respect and importance of teachers.', duration: 10000 },
+                { type: 'mantra', chapter: 'CHAPTER III', title: 'Guru Mantra', mantra: 'Guru Brahma, Guru Vishnu, Guru Devo Maheshwarah, Guru Sakshat Param Brahma, Tasmai Sri Gurave Namah', body: 'This beautiful verse describes the importance of a Guru. It compares the Guru to Brahma, Vishnu, and Maheshwara — representing the power to create knowledge, preserve and guide it, and remove ignorance. On Teachers\' Day, this verse reminds us that a true teacher does more than teach lessons; they help shape our character, guide our journey, and light the path of learning.', duration: 11000 },
+                { type: 'teacher', chapter: 'CHAPTER IV', teacher: teachers.mandal, duration: 10000 },
+                { type: 'teacher', chapter: 'CHAPTER V', teacher: teachers.kanha, duration: 11000 },
+                { type: 'text', chapter: 'CHAPTER VI', title: 'Our Senior Mentors', body: 'Inspired by the values represented by Teachers\' Day, we take this opportunity to recognize the teachers whose experience, dedication, and years of service have made a meaningful difference to students and to our school.', duration: 9000 },
+                { type: 'teacher', chapter: 'CHAPTER VII', teacher: teachers.alka, duration: 10000 },
+                { type: 'teacher', chapter: 'CHAPTER VIII', teacher: teachers.bhimesh, duration: 10000 },
+                { type: 'teacher', chapter: 'CHAPTER IX', teacher: teachers.deepak, duration: 10000 },
+                { type: 'teacher', chapter: 'CHAPTER X', teacher: teachers.manish, duration: 10000 },
+                { type: 'teacher', chapter: 'CHAPTER XI', teacher: teachers.hridesh, duration: 10000 },
+                { type: 'teacher', chapter: 'CHAPTER XII', teacher: teachers.soma, duration: 11000 },
+                { type: 'gratitude', chapter: 'CHAPTER XIII', title: 'More Than a Wish', body: 'Teachers\' Day is more than a celebration. It is a moment to remember the people who dedicate their time, knowledge, and experience to shaping the next generation. To our Principal and our senior teachers — thank you for being a part of our journey.', duration: 10000 },
+                { type: 'finale', chapter: 'EPILOGUE', title: 'Happy Teachers\' Day', body: 'To every teacher who turned a lesson into a possibility, thank you.', duration: 12000 }
+            ];
+
+            /* ---------- PERFORMANCE MANAGER ---------- */
+            class PerformanceManager {
+                constructor() {
+                    this.isMobile = /Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini|Mobile|mobile|CriOS/i.test(navigator.userAgent) || window.innerWidth < 700;
+                    this.particleMultiplier = this.isMobile ? 0.4 : 1;
+                    this.maxParticles = Math.floor(90 * this.particleMultiplier);
+                    this.reduce3D = this.isMobile;
+                    this.tabVisible = true;
+                    this.paused = false;
+                    this.userPaused = false;
+                    this.reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                    this.setupVisibilityHandler();
+                    this.setupReducedMotion();
+                }
+                setupVisibilityHandler() {
+                    document.addEventListener('visibilitychange', () => {
+                        this.tabVisible = !document.hidden;
+                        this.paused = document.hidden ? true : this.userPaused;
+                    });
+                }
+                setupReducedMotion() {
+                    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+                    const handler = (e) => this.reducedMotion = e.matches;
+                    if (mq.addEventListener) mq.addEventListener('change', handler);
+                    else if (mq.addListener) mq.addListener(handler);
+                }
+                shouldAnimate() { return this.tabVisible && !this.paused && !this.reducedMotion; }
+            }
+
+            /* ---------- PARTICLE ENGINE ---------- */
+            class ParticleEngine {
+                constructor(canvas, perf) {
+                    this.canvas = canvas;
+                    this.ctx = canvas.getContext('2d');
+                    this.perf = perf;
+                    this.particles = [];
+                    this.bokehParticles = [];
+                    this.sparkleParticles = [];
+                    this.animationId = null;
+                    this.lastTime = 0;
+                    this.resizeHandler = this.handleResize.bind(this);
+                    window.addEventListener('resize', this.resizeHandler);
+                    this.handleResize();
+                    this.initParticles();
+                    this.start();
+                }
+                handleResize() {
+                    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                    this.canvas.width = window.innerWidth * dpr;
+                    this.canvas.height = window.innerHeight * dpr;
+                    this.canvas.style.width = window.innerWidth + 'px';
+                    this.canvas.style.height = window.innerHeight + 'px';
+                    this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                    this.width = window.innerWidth;
+                    this.height = window.innerHeight;
+                }
+                initParticles() {
+                    this.particles = [];
+                    this.bokehParticles = [];
+                    this.sparkleParticles = [];
+                    const count = Math.floor(this.perf.maxParticles * 0.55);
+                    for (let i = 0; i < count; i++) {
+                        this.particles.push({
+                            x: Math.random() * this.width, y: Math.random() * this.height,
+                            size: Math.random() * 2 + 0.5,
+                            speedX: (Math.random() - 0.5) * 0.2,
+                            speedY: -Math.random() * 0.3 - 0.05,
+                            opacity: Math.random() * 0.6 + 0.3,
+                            phase: Math.random() * Math.PI * 2,
+                            pulse: Math.random() * 0.02 + 0.005,
+                            isGold: Math.random() > 0.7
+                        });
+                    }
+                    const bokehCount = Math.floor(this.perf.maxParticles * 0.2);
+                    for (let i = 0; i < bokehCount; i++) {
+                        this.bokehParticles.push({
+                            x: Math.random() * this.width, y: Math.random() * this.height,
+                            size: Math.random() * 18 + 6,
+                            speedX: (Math.random() - 0.5) * 0.1,
+                            speedY: -Math.random() * 0.15,
+                            opacity: Math.random() * 0.15 + 0.05,
+                            phase: Math.random() * Math.PI * 2,
+                            pulse: Math.random() * 0.01 + 0.003,
+                            hue: Math.random() > 0.5 ? '200,160,90' : '180,130,70'
+                        });
+                    }
+                    const sparkleCount = Math.floor(this.perf.maxParticles * 0.15);
+                    for (let i = 0; i < sparkleCount; i++) {
+                        this.sparkleParticles.push({
+                            x: Math.random() * this.width, y: Math.random() * this.height,
+                            size: Math.random() * 1.5 + 0.3,
+                            opacity: Math.random() * 0.4,
+                            phase: Math.random() * Math.PI * 2,
+                            pulseSpeed: Math.random() * 0.04 + 0.02,
+                            life: 0, maxLife: 100 + Math.random() * 200
+                        });
+                    }
+                }
+                start() {
+                    if (this.animationId) return;
+                    this.lastTime = performance.now();
+                    const loop = (timestamp) => {
+                        if (this.perf.shouldAnimate()) { this.update(timestamp); this.draw(); }
+                        this.animationId = requestAnimationFrame(loop);
+                    };
+                    this.animationId = requestAnimationFrame(loop);
+                }
+                update(timestamp) {
+                    const delta = Math.min(50, timestamp - this.lastTime);
+                    this.lastTime = timestamp;
+                    const factor = delta / 16.67;
+                    this.particles.forEach(p => {
+                        p.x += p.speedX * factor; p.y += p.speedY * factor;
+                        p.phase += p.pulse * factor;
+                        p.opacity = 0.3 + 0.4 * (0.5 + 0.5 * Math.sin(p.phase));
+                        if (p.y < -10) { p.y = this.height + 10; p.x = Math.random() * this.width; }
+                        if (p.x < -10) p.x = this.width + 10;
+                        if (p.x > this.width + 10) p.x = -10;
+                    });
+                    this.bokehParticles.forEach(b => {
+                        b.x += b.speedX * factor; b.y += b.speedY * factor;
+                        b.phase += b.pulse * factor;
+                        b.opacity = 0.08 + 0.12 * (0.5 + 0.5 * Math.sin(b.phase));
+                        if (b.y < -30) { b.y = this.height + 30; b.x = Math.random() * this.width; }
+                    });
+                    this.sparkleParticles.forEach(s => {
+                        s.life += factor; s.phase += s.pulseSpeed * factor;
+                        s.opacity = 0.15 + 0.35 * Math.abs(Math.sin(s.phase));
+                        if (s.life > s.maxLife) {
+                            s.life = 0; s.x = Math.random() * this.width; s.y = Math.random() * this.height;
+                            s.maxLife = 100 + Math.random() * 200;
+                        }
+                    });
+                }
+                draw() {
+                    const ctx = this.ctx;
+                    ctx.clearRect(0, 0, this.width, this.height);
+                    this.bokehParticles.forEach(b => {
+                        ctx.beginPath(); ctx.arc(b.x, b.y, b.size, 0, Math.PI * 2);
+                        ctx.fillStyle = `rgba(${b.hue},${b.opacity})`; ctx.fill();
+                        const glow = ctx.createRadialGradient(b.x, b.y, 0, b.x, b.y, b.size * 1.5);
+                        glow.addColorStop(0, `rgba(${b.hue},${b.opacity * 1.5})`);
+                        glow.addColorStop(1, `rgba(${b.hue},0)`);
+                        ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(b.x, b.y, b.size * 1.5, 0, Math.PI * 2); ctx.fill();
+                    });
+                    this.particles.forEach(p => {
+                        const color = p.isGold ? '220,170,90' : '190,150,110';
+                        const glowSize = p.size * 3;
+                        const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, glowSize);
+                        grad.addColorStop(0, `rgba(${color},${p.opacity})`);
+                        grad.addColorStop(1, `rgba(${color},0)`);
+                        ctx.fillStyle = grad; ctx.beginPath(); ctx.arc(p.x, p.y, glowSize, 0, Math.PI * 2); ctx.fill();
+                        ctx.fillStyle = `rgba(255,220,160,${p.opacity})`;
+                        ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fill();
+                    });
+                    this.sparkleParticles.forEach(s => {
+                        if (s.opacity > 0.1) {
+                            ctx.fillStyle = `rgba(255,230,170,${s.opacity})`;
+                            ctx.beginPath();
+                            const sz = s.size * (1 + Math.sin(s.phase) * 0.5);
+                            ctx.arc(s.x, s.y, sz, 0, Math.PI * 2); ctx.fill();
+                            if (sz > 1.2) {
+                                ctx.strokeStyle = `rgba(255,230,170,${s.opacity * 0.6})`;
+                                ctx.lineWidth = 0.5;
+                                ctx.beginPath();
+                                ctx.moveTo(s.x - sz * 2, s.y); ctx.lineTo(s.x + sz * 2, s.y);
+                                ctx.moveTo(s.x, s.y - sz * 2); ctx.lineTo(s.x, s.y + sz * 2);
+                                ctx.stroke();
+                            }
+                        }
+                    });
+                }
+                boostSparkles(intensity) {
+                    for (let i = 0; i < intensity * 5; i++) {
+                        this.sparkleParticles.push({
+                            x: Math.random() * this.width, y: Math.random() * this.height * 0.7,
+                            size: Math.random() * 2 + 0.5, opacity: 0.3 + Math.random() * 0.5,
+                            phase: Math.random() * Math.PI * 2, pulseSpeed: Math.random() * 0.06 + 0.03,
+                            life: 0, maxLife: 60 + Math.random() * 120
+                        });
+                    }
+                }
+            }
+
+            /* ---------- BOOK CONTROLLER ---------- */
+            class BookController {
+                constructor(pagesContainer, cover, bookShadow, pageShadow, perf) {
+                    this.pagesContainer = pagesContainer;
+                    this.cover = cover;
+                    this.bookShadow = bookShadow;
+                    this.pageShadow = pageShadow;
+                    this.perf = perf;
+                    this.pageElements = [];
+                    this.currentPageIndex = -1;
+                    this.isTurning = false;
+                    this.coverOpen = false;
+                }
+                buildPages(pagesData) {
+                    this.pagesContainer.innerHTML = '';
+                    this.pageElements = [];
+                    pagesData.forEach((pageData, index) => {
+                        const pageEl = document.createElement('div');
+                        pageEl.className = 'book-page';
+                        pageEl.setAttribute('data-page-index', index);
+                        pageEl.style.zIndex = pagesData.length - index;
+                        const frontFace = document.createElement('div');
+                        frontFace.className = 'page-face page-front';
+                        frontFace.innerHTML = this.renderPageContent(pageData, index);
+                        pageEl.appendChild(frontFace);
+                        const backFace = document.createElement('div');
+                        backFace.className = 'page-face page-back';
+                        backFace.innerHTML = '<div class="paper-grain"></div>';
+                        pageEl.appendChild(backFace);
+                        const grain = document.createElement('div');
+                        grain.className = 'paper-grain';
+                        frontFace.appendChild(grain);
+                        this.pagesContainer.appendChild(pageEl);
+                        this.pageElements.push(pageEl);
+
+                        // Graceful photo fallback: if the requested image is missing,
+                        // keep a polished framed image area instead of a broken icon.
+                        pageEl.querySelectorAll('.teacher-photo').forEach(img => {
+                            img.addEventListener('error', () => {
+                                img.src =
+                                    'data:image/svg+xml;charset=UTF-8,' +
+                                    encodeURIComponent(`
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+                                            <defs>
+                                                <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+                                                    <stop offset="0%" stop-color="#f7efe0"/>
+                                                    <stop offset="100%" stop-color="#dec49a"/>
+                                                </linearGradient>
+                                            </defs>
+                                            <rect width="600" height="600" rx="42" fill="url(#g)"/>
+                                            <circle cx="300" cy="230" r="92" fill="#8c6a45" opacity=".22"/>
+                                            <path d="M150 470c28-96 83-142 150-142s122 46 150 142" fill="#8c6a45" opacity=".22"/>
+                                            <text x="300" y="535" text-anchor="middle" font-family="Georgia, serif" font-size="28" fill="#6b4e2e">ADD TEACHER PHOTO</text>
+                                        </svg>
+                                    `);
+                            }, { once: true });
+                        });
+                        if (index === 0) {
+                            pageEl.style.zIndex = pagesData.length;
+                            pageEl.style.transform = 'rotateY(0deg)';
+                        } else {
+                            pageEl.style.transform = 'rotateY(-180deg)';
+                            pageEl.style.zIndex = pagesData.length - index;
+                        }
+                    });
+                }
+                renderPageContent(pageData, index) {
+                    let html = '';
+                    const chapter = pageData.chapter || '';
+
+                    // Decorative frame parts (included in every page)
+                    const decoStart = `
+                        <div class="page-decor">
+                            <span class="corner-orn tl">❖</span>
+                            <span class="corner-orn tr">❖</span>
+                            <span class="corner-orn bl">❖</span>
+                            <span class="corner-orn br">❖</span>
+                            <div class="indian-border"><span>🪔</span> ॐ <span>🪔</span></div>
+                    `;
+                    const decoEnd = `
+                            <div class="indian-divider"></div>
+                            <div class="indian-border"><span>✦</span> शुभकामनाएँ <span>✦</span></div>
+                        </div>
+                    `;
+
+                    switch (pageData.type) {
+                        case 'cover':
+                            html = `${decoStart}
+                                <div class="page-content">
+                                    <div class="chapter-label">${chapter}</div>
+                                    <div class="ornament">✦ ✦ ✦</div>
+                                    <h2>${pageData.title}</h2>
+                                    <p class="body-text" style="font-style:italic;color:#8a7a60;">${pageData.subtitle || ''}</p>
+                                    <div class="ornament">✦ ✦ ✦</div>
+                                </div>${decoEnd}`;
+                            break;
+                        case 'principal':
+                            html = `${decoStart}
+                                <div class="page-content teacher-page">
+                                    <img class="teacher-photo" src="${pageData.image || 'images/kamal-nayan.jpg'}" alt="${pageData.title}" loading="lazy">
+                                    <div class="chapter-label">${chapter}</div>
+                                    <h2 class="teacher-name">${pageData.title}</h2>
+                                    <p class="body-text" style="font-weight:600;color:#6b4e2e;">${pageData.subtitle || ''}</p>
+                                    <div class="body-text"><p>${pageData.body || ''}</p></div>
+                                    <div class="ornament">✦</div>
+                                </div>${decoEnd}`;
+                            break;
+                        case 'mantra':
+                            html = `${decoStart}
+                                <div class="page-content">
+                                    <div class="chapter-label">${chapter}</div>
+                                    <h2>${pageData.title}</h2>
+                                    <div class="teacher-quote" style="font-style:normal;font-family:'Playfair Display',serif;">${pageData.mantra}</div>
+                                    <div class="body-text"><p>${pageData.body || ''}</p></div>
+                                    <div class="ornament">✦ ✦</div>
+                                </div>${decoEnd}`;
+                            break;
+                        case 'teacher':
+                            const t = pageData.teacher;
+                            html = `${decoStart}
+                                <div class="page-content ${t.image ? 'teacher-page' : ''}">
+                                    ${t.image ? `<img class="teacher-photo" src="${t.image}" alt="${t.name}" loading="lazy">` : `<div class="teacher-avatar">${t.avatar || ''}</div>`}
+                                    <div class="chapter-label">${chapter}</div>
+                                    <h2 class="${t.image ? 'teacher-name' : ''}">${t.name}</h2>
+                                    <p class="body-text" style="font-style:italic;color:#6b4e2e;">${t.role}</p>
+                                    <div class="body-text"><p>${t.message}</p></div>
+                                    ${t.quote ? `<div class="teacher-quote">"${t.quote}"</div>` : ''}
+                                    ${t.extra ? `<div class="body-text"><p style="margin-top:6px;">${t.extra}</p></div>` : ''}
+                                    <div class="ornament">✦</div>
+                                </div>${decoEnd}`;
+                            break;
+                        case 'text':
+                            html = `${decoStart}
+                                <div class="page-content">
+                                    <div class="chapter-label">${chapter}</div>
+                                    <h2>${pageData.title}</h2>
+                                    <div class="body-text"><p>${pageData.body || ''}</p></div>
+                                    <div class="ornament">✦ ✦</div>
+                                </div>${decoEnd}`;
+                            break;
+                        case 'gratitude':
+                            html = `${decoStart}
+                                <div class="page-content">
+                                    <div class="chapter-label">${chapter}</div>
+                                    <h2>${pageData.title}</h2>
+                                    <div class="body-text"><p>${pageData.body || ''}</p></div>
+                                    <div class="ornament">✦ ✦ ✦</div>
+                                </div>${decoEnd}`;
+                            break;
+                        case 'finale':
+                            html = `${decoStart}
+                                <div class="page-content">
+                                    <div class="chapter-label">${chapter}</div>
+                                    <h2 style="color:#d6b25e;">${pageData.title}</h2>
+                                    <div class="body-text"><p style="font-style:italic;">${pageData.body || ''}</p></div>
+                                    <div class="ornament">✦ ✦ ✦</div>
+                                </div>${decoEnd}`;
+                            break;
+                        default:
+                            html = `${decoStart}
+                                <div class="page-content">
+                                    <div class="chapter-label">${chapter}</div>
+                                    <h2>${pageData.title || 'Page'}</h2>
+                                    <div class="body-text"><p>${pageData.body || ''}</p></div>
+                                </div>${decoEnd}`;
+                    }
+                    return html;
+                }
+                openCover() {
+                    if (this.coverOpen) return;
+                    this.coverOpen = true;
+                    this.cover.style.transition = 'transform 2.2s var(--ease-out-expo)';
+                    this.cover.style.transform = 'rotateY(-165deg)';
+                    this.bookShadow.style.opacity = '0.6';
+                    return new Promise(resolve => setTimeout(resolve, 2300));
+                }
+                async turnPage(fromIndex, toIndex) {
+                    if (this.isTurning || fromIndex < 0 || toIndex < 0 || toIndex >= this.pageElements.length) return;
+                    this.isTurning = true;
+                    const currentPage = this.pageElements[fromIndex];
+                    const nextPage = this.pageElements[toIndex];
+                    if (!currentPage || !nextPage) { this.isTurning = false; return; }
+                    const totalPages = this.pageElements.length;
+                    nextPage.style.zIndex = totalPages - toIndex;
+                    currentPage.style.zIndex = totalPages + 5;
+                    nextPage.style.transform = 'rotateY(0deg)';
+                    this.pageShadow.style.opacity = '0.6';
+                    this.pageShadow.style.transition = 'opacity 0.6s ease';
+                    currentPage.style.transition = 'transform 4.2s var(--ease-out-expo)';
+                    currentPage.style.transform = 'rotateY(-180deg)';
+                    setTimeout(() => { this.pageShadow.style.opacity = '0'; }, 1500);
+                    await new Promise(resolve => setTimeout(resolve, 3050));
+                    this.pageShadow.style.opacity = '0';
+                    currentPage.style.transition = 'none';
+                    currentPage.style.transform = 'rotateY(-180deg)';
+                    currentPage.style.zIndex = 0;
+                    nextPage.style.zIndex = totalPages;
+                    this.currentPageIndex = toIndex;
+                    this.isTurning = false;
+                }
+                async turnPageReverse(fromIndex, toIndex) {
+                    if (this.isTurning || fromIndex < 0 || toIndex < 0) return;
+                    this.isTurning = true;
+                    const currentPage = this.pageElements[fromIndex];
+                    const prevPage = this.pageElements[toIndex];
+                    if (!currentPage || !prevPage) { this.isTurning = false; return; }
+                    const totalPages = this.pageElements.length;
+                    currentPage.style.zIndex = totalPages + 5;
+                    prevPage.style.zIndex = totalPages - toIndex;
+                    prevPage.style.transform = 'rotateY(0deg)';
+                    this.pageShadow.style.opacity = '0.6';
+                    currentPage.style.transition = 'transform 4.2s var(--ease-out-expo)';
+                    currentPage.style.transform = 'rotateY(0deg)';
+                    setTimeout(() => { this.pageShadow.style.opacity = '0'; }, 1500);
+                    await new Promise(resolve => setTimeout(resolve, 3050));
+                    currentPage.style.transition = 'none';
+                    currentPage.style.transform = 'rotateY(0deg)';
+                    currentPage.style.zIndex = 0;
+                    prevPage.style.zIndex = totalPages;
+                    this.currentPageIndex = toIndex;
+                    this.isTurning = false;
+                }
+                setPageImmediate(index) {
+                    this.pageElements.forEach((page, i) => {
+                        if (i === index) { page.style.transition = 'none'; page.style.transform = 'rotateY(0deg)'; page.style.zIndex = this.pageElements.length; }
+                        else if (i < index) { page.style.transition = 'none'; page.style.transform = 'rotateY(-180deg)'; page.style.zIndex = 0; }
+                        else { page.style.transition = 'none'; page.style.transform = 'rotateY(-180deg)'; page.style.zIndex = this.pageElements.length - i; }
+                    });
+                    this.currentPageIndex = index;
+                }
+                closeBook() {
+                    const lastPage = this.pageElements[this.currentPageIndex];
+                    if (lastPage) { lastPage.style.transition = 'transform 2.2s var(--ease-out-expo)'; lastPage.style.transform = 'rotateY(0deg)'; }
+                    this.cover.style.transition = 'transform 2.2s var(--ease-out-expo)';
+                    this.cover.style.transform = 'rotateY(0deg)';
+                    this.coverOpen = false;
+                    this.bookShadow.style.opacity = '0.8';
+                }
+            }
+
+            /* ---------- PROGRESS MANAGER ---------- */
+            class ProgressManager {
+                constructor(chapterEl, lineFillEl) { this.chapterEl = chapterEl; this.lineFillEl = lineFillEl; this.totalPages = 0; }
+                setTotalPages(total) { this.totalPages = total; }
+                update(currentIndex) {
+                    if (this.totalPages === 0) return;
+                    const chapter = Math.min(currentIndex + 1, this.totalPages);
+                    this.chapterEl.textContent = `CHAPTER ${String(chapter).padStart(2, '0')} / ${String(this.totalPages).padStart(2, '0')}`;
+                    const progress = (currentIndex / (this.totalPages - 1)) * 100;
+                    this.lineFillEl.style.width = Math.min(100, Math.max(0, progress)) + '%';
+                }
+            }
+
+            /* ---------- ANIMATION COORDINATOR ---------- */
+            class AnimationCoordinator {
+                constructor(bookController, progressManager, particleEngine, audioManager, perf) {
+                    this.bookController = bookController; this.progressManager = progressManager;
+                    this.particleEngine = particleEngine; this.audioManager = audioManager; this.perf = perf;
+                    this.pagesData = pagesData; this.currentIndex = 0; this.isAnimating = false; this.sequenceActive = true;
+                    this.srAnnouncer = document.getElementById('srAnnouncer');
+                }
+                async start() {
+                    this.progressManager.setTotalPages(this.pagesData.length);
+                    this.progressManager.update(0);
+                    this.bookController.setPageImmediate(0);
+                    this.runLoop();
+                }
+                async runLoop() {
+                    while (this.sequenceActive && this.currentIndex < this.pagesData.length) {
+                        if (this.perf.reducedMotion) { await this.sleep(4000); }
+                        else { const duration = this.pagesData[this.currentIndex].duration || 10000; await this.sleep(duration); }
+                        if (!this.sequenceActive) break;
+                        if (this.perf.paused) { while (this.perf.paused) await this.sleep(100); continue; }
+                        if (this.currentIndex < this.pagesData.length - 1) { await this.advancePage(); }
+                        else break;
+                    }
+                    await this.runFinale();
+                }
+                async advancePage() {
+                    if (this.isAnimating) return;
+                    this.isAnimating = true;
+                    const fromIndex = this.currentIndex;
+                    const toIndex = fromIndex + 1;
+                    if (toIndex >= this.pagesData.length) { this.isAnimating = false; return; }
+                    this.audioManager.playPageTurn();
+                    this.particleEngine.boostSparkles(3);
+                    await this.bookController.turnPage(fromIndex, toIndex);
+                    this.currentIndex = toIndex;
+                    this.progressManager.update(toIndex);
+                    this.announcePage(toIndex);
+                    this.isAnimating = false;
+                }
+                async goToPage(index) {
+                    if (index < 0 || index >= this.pagesData.length || this.isAnimating) return;
+                    this.isAnimating = true;
+                    if (index > this.currentIndex) {
+                        for (let i = this.currentIndex; i < index; i++) {
+                            await this.bookController.turnPage(i, i + 1);
+                            this.currentIndex = i + 1; this.progressManager.update(i + 1); this.announcePage(i + 1);
+                        }
+                    } else if (index < this.currentIndex) {
+                        for (let i = this.currentIndex; i > index; i--) {
+                            await this.bookController.turnPageReverse(i, i - 1);
+                            this.currentIndex = i - 1; this.progressManager.update(i - 1); this.announcePage(i - 1);
+                        }
+                    }
+                    this.isAnimating = false;
+                }
+                announcePage(index) {
+                    const pageData = this.pagesData[index];
+                    const label = pageData.title || pageData.chapter || `Page ${index + 1}`;
+                    if (this.srAnnouncer) this.srAnnouncer.textContent = `Page ${index + 1}: ${label}`;
+                }
+                async runFinale() {
+                    this.sequenceActive = false;
+                    await this.sleep(500);
+                    await this.bookController.closeBook();
+                    this.audioManager.playFinale();
+                    this.particleEngine.boostSparkles(10);
+                    await this.sleep(2200);
+                    const finaleOverlay = document.getElementById('finaleOverlay');
+                    finaleOverlay.classList.add('visible');
+                    const finaleParticles = document.getElementById('finaleParticles');
+                    for (let i = 0; i < 40; i++) {
+                        const span = document.createElement('span');
+                        span.style.left = Math.random() * 100 + '%';
+                        span.style.animationDelay = Math.random() * 5 + 's';
+                        span.style.animationDuration = (4 + Math.random() * 4) + 's';
+                        span.style.width = (2 + Math.random() * 4) + 'px';
+                        span.style.height = span.style.width;
+                        span.style.opacity = Math.random() * 0.5 + 0.3;
+                        finaleParticles.appendChild(span);
+                    }
+                    await this.sleep(12000);
+                    document.body.style.transition = 'opacity 3s ease';
+                    document.body.style.opacity = '0.3';
+                }
+                sleep(ms) { return new Promise(resolve => setTimeout(resolve, ms)); }
+            }
+
+            /* ---------- INTRO SEQUENCE ---------- */
+            class IntroSequence {
+                constructor(perf, bookController, onComplete) {
+                    this.perf = perf; this.bookController = bookController; this.onComplete = onComplete;
+                    this.introOverlay = document.getElementById('introOverlay');
+                    this.scene = document.getElementById('scene');
+                }
+                async run() {
+                    const introDuration = this.perf.reducedMotion ? 1000 : 6200;
+                    await this.sleep(introDuration);
+                    this.introOverlay.classList.add('hidden');
+                    this.scene.classList.add('visible');
+                    await this.sleep(800);
+                    await this.bookController.openCover();
+                    await this.sleep(300);
+                    this.onComplete();
+                }
+                sleep(ms) { return new Promise(resolve => setTimeout(resolve, ms)); }
+            }
+
+            /* ---------- KEYBOARD CONTROLLER ---------- */
+            class KeyboardController {
+                constructor(coordinator, bookController, perf) {
+                    this.coordinator = coordinator; this.bookController = bookController; this.perf = perf; this.setup();
+                }
+                setup() {
+                    document.addEventListener('keydown', (e) => {
+                        if (this.perf.reducedMotion) return;
+                        switch (e.key) {
+                            case ' ': case 'Space':
+                                e.preventDefault();
+                                this.perf.userPaused = !this.perf.userPaused;
+                                this.perf.paused = this.perf.userPaused || !this.perf.tabVisible;
+                                break;
+                            case 'ArrowRight':
+                                e.preventDefault();
+                                this.coordinator.goToPage(this.coordinator.currentIndex + 1);
+                                break;
+                            case 'ArrowLeft':
+                                e.preventDefault();
+                                this.coordinator.goToPage(this.coordinator.currentIndex - 1);
+                                break;
+                            case 'Escape':
+                                e.preventDefault();
+                                this.coordinator.sequenceActive = false;
+                                this.bookController.closeBook();
+                                break;
+                        }
+                    });
+                }
+            }
+
+
+            /* ---------- GESTURE CONTROLLER ---------- */
+            class GestureController {
+                constructor(coordinator, perf) {
+                    this.coordinator = coordinator;
+                    this.perf = perf;
+                    this.startX = 0;
+                    this.startY = 0;
+                    this.startTime = 0;
+                    this.wheelLock = false;
+                    this.setup();
+                }
+
+
+                setup() {
+                    const target = document.getElementById('scene');
+                    if (!target) return;
+
+                    target.addEventListener('pointerdown', (e) => {
+                        if (e.pointerType === 'mouse' && e.button !== 0) return;
+                        this.startX = e.clientX;
+                        this.startY = e.clientY;
+                        this.startTime = performance.now();
+                    }, { passive: true });
+
+                    target.addEventListener('pointerup', (e) => {
+                        const dx = e.clientX - this.startX;
+                        const dy = e.clientY - this.startY;
+                        const dt = performance.now() - this.startTime;
+
+                        if (dt > 30) return;
+
+                        const isTap =
+                            Math.abs(dx) < 20 &&
+                            Math.abs(dy) < 20;
+
+                        const isSwipe =
+                            Math.abs(dx) >= 55 &&
+                            Math.abs(dx) >= Math.abs(dy) * 1.2;
+
+                        // Normal tap → next page
+                        if (isTap) {
+                            this.coordinator.goToPage(
+                                this.coordinator.currentIndex + 1
+                            );
+                            return;
+                        }
+
+                        // Horizontal swipe → previous/next page
+                        if (isSwipe) {
+                            if (dx < 0) {
+                                this.coordinator.goToPage(
+                                    this.coordinator.currentIndex + 1
+                                );
+                            } else {
+                                this.coordinator.goToPage(
+                                    this.coordinator.currentIndex - 1
+                                );
+                            }
+                        }
+                    }, { passive: true });
+                    target.addEventListener('wheel', (e) => {
+                        if (this.wheelLock || Math.abs(e.deltaY) < 18) return;
+                        this.wheelLock = true;
+
+                        if (e.deltaY > 0) {
+                            this.coordinator.goToPage(this.coordinator.currentIndex + 1);
+                        } else {
+                            this.coordinator.goToPage(this.coordinator.currentIndex - 1);
+                        }
+
+                        window.setTimeout(() => {
+                            this.wheelLock = false;
+                        }, 900);
+                    }, { passive: true });
+                }
+            }
+
+            /* ---------- INITIALIZATION ---------- */
+            document.addEventListener('DOMContentLoaded', () => {
+                const perf = new PerformanceManager();
+                const particleCanvas = document.getElementById('particle-canvas');
+                const particleEngine = new ParticleEngine(particleCanvas, perf);
+                const audioManager = { init() { }, playPageTurn() { }, playFinale() { } };
+                const pagesContainer = document.getElementById('pagesContainer');
+                const bookCover = document.getElementById('bookCover');
+                const bookShadow = document.querySelector('.book-shadow');
+                const pageShadow = document.getElementById('pageShadow');
+                const bookController = new BookController(pagesContainer, bookCover, bookShadow, pageShadow, perf);
+                const progressChapter = document.getElementById('progressChapter');
+                const progressLineFill = document.getElementById('progressLineFill');
+                const progressManager = new ProgressManager(progressChapter, progressLineFill);
+                bookController.buildPages(pagesData);
+                bookController.setPageImmediate(0);
+                const coordinator = new AnimationCoordinator(bookController, progressManager, particleEngine, audioManager, perf);
+                const keyboardController = new KeyboardController(coordinator, bookController, perf);
+                const gestureController = new GestureController(coordinator, perf);
+                const responsiveManager = new ResponsiveManager(perf);
+                const intro = new IntroSequence(perf, bookController, () => coordinator.start());
+                intro.run();
+            });
+
+            class ResponsiveManager {
+                constructor(perf) {
+                    this.perf = perf;
+                    this.resizeHandler = this.handleResize.bind(this);
+                    window.addEventListener('resize', this.resizeHandler);
+                    this.handleResize();
+                }
+                handleResize() {
+                    const width = window.innerWidth;
+                    const book = document.getElementById('book');
+                    if (book) {
+                        if (width < 430) {
+                            book.style.width = '92vw';
+                            book.style.height = 'calc(100vh - 84px)';
+                            book.style.maxHeight = 'calc(100vh - 84px)';
+                            book.style.maxWidth = 'none';
+                        } else if (width < 700) {
+                            book.style.width = 'min(94vw, 520px)';
+                            book.style.height = 'min(calc(100vh - 96px), 760px)';
+                            book.style.maxHeight = 'calc(100vh - 96px)';
+                            book.style.maxWidth = 'none';
+                        } else if (window.innerHeight < 800) {
+                            book.style.width = 'min(620px, 66vw)';
+                            book.style.height = 'calc(100vh - 86px)';
+                            book.style.maxHeight = 'calc(100vh - 86px)';
+                            book.style.maxWidth = '620px';
+                        } else {
+                            book.style.width = 'min(680px, 70vw)';
+                            book.style.height = 'min(900px, calc(100vh - 120px))';
+                            book.style.maxWidth = '680px';
+                            book.style.maxHeight = 'calc(100vh - 120px)';
+                        }
+                    }
+                }
+            }
+        })();
+    </script>
+
+</body>
+
+</html>
