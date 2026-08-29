@@ -2163,11 +2163,13 @@
                         const dy = e.clientY - this.startY;
                         const dt = performance.now() - this.startTime;
 
-                        if (dt > 30) return;
-
+                        // A normal touch/click can easily last longer than 30ms.
+                        // Treat short stationary presses as taps, but still reject
+                        // long holds so they do not accidentally turn a page.
                         const isTap =
-                            Math.abs(dx) < 20 &&
-                            Math.abs(dy) < 20;
+                            dt <= 700 &&
+                            Math.abs(dx) < 24 &&
+                            Math.abs(dy) < 24;
 
                         const isSwipe =
                             Math.abs(dx) >= 55 &&
