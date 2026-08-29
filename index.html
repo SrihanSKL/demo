@@ -1545,9 +1545,7 @@
 
     <span class="sr-only" id="srAnnouncer" aria-live="polite"></span>
 
-    <audio id="music" preload="auto" loop playsinline webkit-playsinline aria-hidden="true">
-        <source src="./music.mp3" type="audio/mpeg">
-    </audio>
+    <audio id="music" preload="auto" loop playsinline webkit-playsinline aria-hidden="true"></audio>
     <button id="startExperience" class="start-experience" type="button" aria-label="Start the Teachers' Day experience">
         <span class="start-icon">▶</span>
         <span class="start-copy">
@@ -2213,67 +2211,97 @@
             }
 
             /* ---------- ROBUST AUDIO MANAGER ----------
-               Mobile browsers normally block autoplay. The audio is therefore unlocked
-               from the first user gesture and kept alive for the rest of the experience. */
+               Uses an explicit user gesture on mobile and verifies that the
+               audio file actually loaded before attempting playback. */
             class AudioManager {
                 constructor() {
                     this.audio = document.getElementById('music');
                     this.unlocked = false;
                     this.failed = false;
+                    this.sourceIndex = 0;
+                    this.sources = [
+                        './music.mp3',
+                        './Thank%20You%2C%20Teacher.mp3'
+                    ];
 
-                    if (this.audio) {
-                        this.audio.loop = true;
-                        this.audio.preload = 'auto';
-                        this.audio.playsInline = true;
-                        this.audio.setAttribute('playsinline', '');
-                        this.audio.setAttribute('webkit-playsinline', '');
-                        this.audio.volume = 0.72;
+                    if (!this.audio) return;
 
-                        this.audio.addEventListener('error', () => {
+                    this.audio.loop = true;
+                    this.audio.preload = 'auto';
+                    this.audio.playsInline = true;
+                    this.audio.setAttribute('playsinline', '');
+                    this.audio.setAttribute('webkit-playsinline', '');
+                    this.audio.volume = 0.78;
+
+                    this.audio.addEventListener('error', () => {
+                        console.warn('[Teachers Day] Audio error:', this.audio.error);
+                        if (this.sourceIndex < this.sources.length - 1) {
+                            this.sourceIndex += 1;
+                            this.setSource();
+                        } else {
                             this.failed = true;
-                            console.warn('[Teachers Day] music.mp3 could not be loaded.');
-                        });
+                        }
+                    });
 
-                        this.audio.addEventListener('ended', () => {
-                            if (this.unlocked) this.tryPlay();
-                        });
-                    }
+                    this.audio.addEventListener('ended', () => {
+                        if (this.unlocked) this.tryPlay();
+                    });
+                }
+
+                setSource() {
+                    if (!this.audio || !this.sources[this.sourceIndex]) return;
+                    this.failed = false;
+                    this.audio.src = this.sources[this.sourceIndex];
+                    this.audio.load();
+                }
+
+                init() {
+                    // Do not call play() here: mobile browsers require a trusted gesture.
+                    this.setSource();
                 }
 
                 async unlock() {
-                    if (!this.audio || this.failed) return false;
+                    if (!this.audio) return false;
+
+                    // A failed first source can be recovered without requiring another tap.
+                    if (this.failed && this.sourceIndex < this.sources.length - 1) {
+                        this.sourceIndex += 1;
+                        this.setSource();
+                    }
 
                     this.unlocked = true;
 
                     try {
-                        // Calling play() directly from a trusted gesture is critical on iOS/Android.
-                        await this.audio.play();
+                        // IMPORTANT: this play() is executed directly from the user's
+                        // pointer/click event, satisfying iOS/Android autoplay policy.
+                        const promise = this.audio.play();
+                        if (promise && typeof promise.then === 'function') await promise;
                         return true;
                     } catch (error) {
-                        // Autoplay policy can still reject until the next trusted interaction.
-                        console.info('[Teachers Day] Audio is waiting for a user gesture.', error);
+                        console.warn('[Teachers Day] User gesture did not unlock audio:', error);
+
+                        // Try the alternate filename on the same gesture if available.
+                        if (this.sourceIndex < this.sources.length - 1) {
+                            this.sourceIndex += 1;
+                            this.setSource();
+                            try {
+                                const retry = this.audio.play();
+                                if (retry && typeof retry.then === 'function') await retry;
+                                return true;
+                            } catch (_) {}
+                        }
                         return false;
                     }
                 }
 
                 tryPlay() {
-                    if (!this.audio || !this.unlocked || this.failed) return;
+                    if (!this.audio || !this.unlocked) return;
                     const promise = this.audio.play();
-                    if (promise?.catch) promise.catch(() => {});
+                    if (promise && promise.catch) promise.catch(() => {});
                 }
 
-                init() {
-                    // Intentionally does not force autoplay.
-                    this.tryPlay();
-                }
-
-                playPageTurn() {
-                    this.tryPlay();
-                }
-
-                playFinale() {
-                    this.tryPlay();
-                }
+                playPageTurn() { this.tryPlay(); }
+                playFinale() { this.tryPlay(); }
             }
 
             /* ---------- KEYBOARD CONTROLLER ---------- */
@@ -2459,6 +2487,18 @@
                 const gestureController = new GestureController(coordinator, perf, intro, audioManager);
 
                 audioManager.init();
+
+                // Explicit button click fallback. This is especially important on
+                // iPhone/iPad Safari, where a real click is the most reliable audio
+                // activation gesture.
+                const startButton = document.getElementById('startExperience');
+                if (startButton) {
+                    startButton.addEventListener('click', async () => {
+                        await audioManager.unlock();
+                        await intro.startFromGesture();
+                    }, { passive: true });
+                }
+
                 intro.run();
             });
 
